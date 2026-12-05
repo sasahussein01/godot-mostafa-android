@@ -1,0 +1,48 @@
+name: Android Export Templates (Mostafa Edition)
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [master, main]
+
+jobs:
+  android-templates:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 150
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 17
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install SCons
+        run: python -m pip install scons
+
+      - name: Install platform, build tools and NDK
+        run: yes | "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" --licenses >/dev/null; "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" "platforms;android-36" "build-tools;36.1.0" "ndk;29.0.14206865" "cmake;3.10.2.4988404"
+
+      - name: Install Swappy
+        run: python ./misc/scripts/install_swappy_android.py
+
+      - name: Build arm64 release template
+        run: scons platform=android target=template_release arch=arm64 production=yes
+
+      - name: Build arm64 debug template
+        run: scons platform=android target=template_debug arch=arm64 production=yes
+
+      - name: Generate Android binaries
+        run: |
+          cd platform/android/java
+          ./gradlew generateGodotTemplates
+
+      - name: Upload templates
+        uses: actions/upload-artifact@v4
+        with:
+          name: godot-android-templates-arm64
+          path: bin/android_*.apk
