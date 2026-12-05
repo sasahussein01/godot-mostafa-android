@@ -78,7 +78,7 @@ android {
 
     defaultConfig {
         // The 'applicationId' suffix allows to install Godot 3.x(v3) and 4.x(v4) on the same device
-        applicationId "org.godotengine.editor.v4"
+        applicationId "dev.mostafa.godot.editor"
         versionCode generateVersionCode()
         versionName generateVersionName()
         minSdkVersion versions.minSdk
@@ -86,7 +86,7 @@ android {
 
         missingDimensionStrategy 'products', 'editor'
         manifestPlaceholders += [
-            editorAppName: "Godot Engine 4",
+            editorAppName: "Godot Mostafa Edition",
             editorBuildSuffix: ""
         ]
 
@@ -152,11 +152,9 @@ android {
             } else {
                 // We default to the debug signingConfigs when the release signing configs are not
                 // available (e.g: development in Android Studio).
+                // Mostafa Edition: the application ID is already unique (dev.mostafa.godot.editor),
+                // so no suffix is added and the app keeps a clean name.
                 signingConfig = signingConfigs.debug
-                // In addition, we update the application ID to allow installing an Android studio release build
-                // side by side with a production build from the store.
-                applicationIdSuffix ".release"
-                manifestPlaceholders += [editorBuildSuffix: " (release)"]
             }
         }
     }
