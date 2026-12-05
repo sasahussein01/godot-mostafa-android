@@ -1774,3 +1774,6 @@ Table of contents:
 - [3.2](https://github.com/godotengine/godot/blob/3.2-stable/CHANGELOG.md)
 - [3.1](https://github.com/godotengine/godot/blob/3.1-stable/CHANGELOG.md)
 - [3.0](https://github.com/godotengine/godot/blob/f2e19a26f556c42b7202072296dc072aaac2007c/CHANGELOG.md)
+
+## Mostafa Edition
+- Phase 1: docs and Android editor APK workflow added.
