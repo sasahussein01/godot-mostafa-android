@@ -8915,6 +8915,11 @@ EditorNode::EditorNode() {
 	vk_spacer = memnew(Control);
 	base_vbox->add_child(vk_spacer);
 
+	// Mostafa Edition: bottom toolbar. Children are now title_bar, main_box, vk_spacer; move the title bar below the main area.
+	if (EDITOR_GET("interface/touchscreen/bottom_toolbar")) {
+		base_vbox->move_child(title_bar, 1);
+	}
+
 	gui_base->add_child(base_vbox);
 #else
 	gui_base->add_child(main_vbox);

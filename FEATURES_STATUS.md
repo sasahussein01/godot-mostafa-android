@@ -8,10 +8,10 @@ Statuses: Completed, In Progress, Planned, Blocked, Needs Testing.
 | Unity Dark editor colour preset (default) | Needs Testing | coded, not yet compiled |
 | Touch-friendly spacing on touchscreens | Needs Testing | coded, not yet compiled |
 | Mobile-first project defaults (Mobile renderer, ETC2/ASTC, 2x MSAA, soft shadows, physics steps) | Needs Testing | coded |
-| rendering/quality/mobile_preset Custom/Low/Medium/High | Needs Testing | coded |
+| rendering/quality/mobile_preset: Custom, Very Low, Low, Medium, High, Very High, Ultra (MSAA, render scale, shadow sizes and filter, anisotropic filtering, mesh LOD distance) | Needs Testing | coded, Phase 3 |
+| Bottom toolbar on touchscreens (setting interface/touchscreen/bottom_toolbar, on by default on phones) | Needs Testing | coded, Phase 2; whole top bar moves to the bottom |
 | Android export templates build | In Progress | CI run by build agent |
-| Android editor APK build (run on phone) | In Progress | workflow android_editor_mostafa.yml, branch dev |
-| Full quality tiers Very Low..Ultra | Planned | Phase 3 |
+| Android editor APK build | Completed (compiles and packages) | release editor-v1, 157 MB debug APK, never run on a phone |
 | Device capability detection + auto preset | Planned | Phase 3 |
 | Performance overlay / profiler additions | Planned | Phase 3 |
 | Bottom toolbar, mobile inspector, workspaces | Planned | Phase 2 |

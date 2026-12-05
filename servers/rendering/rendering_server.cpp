@@ -3850,22 +3850,28 @@ void RenderingServer::init() {
 	// Mostafa Edition: one-switch quality presets for phones. Only settings the Mobile renderer really supports.
 	// Applied at startup over the individual settings. Keep it on "Custom" to control each setting yourself.
 	{
-		const int preset = GLOBAL_DEF_BASIC(PropertyInfo(Variant::INT, "rendering/quality/mobile_preset", PROPERTY_HINT_ENUM, "Custom,Low,Medium,High"), 0);
+		const int preset = GLOBAL_DEF_BASIC(PropertyInfo(Variant::INT, "rendering/quality/mobile_preset", PROPERTY_HINT_ENUM, "Custom,Very Low,Low,Medium,High,Very High,Ultra"), 0);
 		if (preset > 0) {
 			struct MobilePreset {
-				int msaa_3d;
+				int msaa_3d; // 0 = off, 1 = 2x, 2 = 4x.
 				int scaling_mode; // 0 = bilinear, 1 = FSR 1.0.
 				double scaling_scale;
 				int directional_shadow_size;
+				int positional_shadow_size;
 				int shadow_filter; // 0 = hard ... 3 = soft medium.
 				bool debanding;
+				int anisotropic; // 0 = off, 1 = 2x, 2 = 4x, 3 = 8x, 4 = 16x.
+				double lod_threshold_pixels; // Higher = lower detail meshes switch in sooner.
 			};
-			static const MobilePreset presets[3] = {
-				{ 0, 1, 0.67, 1024, 0, false }, // Low
-				{ 1, 1, 0.77, 2048, 1, true }, // Medium
-				{ 2, 0, 1.0, 4096, 2, true }, // High
+			static const MobilePreset presets[6] = {
+				{ 0, 1, 0.5, 1024, 1024, 0, false, 0, 4.0 }, // Very Low
+				{ 0, 1, 0.67, 1024, 1024, 0, false, 1, 2.0 }, // Low
+				{ 1, 1, 0.77, 2048, 2048, 1, true, 2, 1.5 }, // Medium
+				{ 2, 0, 1.0, 4096, 2048, 2, true, 2, 1.0 }, // High
+				{ 2, 0, 1.0, 4096, 4096, 2, true, 3, 0.75 }, // Very High
+				{ 2, 0, 1.0, 8192, 4096, 3, true, 4, 0.5 }, // Ultra
 			};
-			const MobilePreset &mp = presets[CLAMP(preset, 1, 3) - 1];
+			const MobilePreset &mp = presets[CLAMP(preset, 1, 6) - 1];
 			ProjectSettings *ps = ProjectSettings::get_singleton();
 			// The ".mobile" overrides are set too, because they win over the base value on phones.
 			ps->set_setting("rendering/anti_aliasing/quality/msaa_3d", mp.msaa_3d);
@@ -3874,11 +3880,15 @@ void RenderingServer::init() {
 			ps->set_setting("rendering/scaling_3d/scale", mp.scaling_scale);
 			ps->set_setting("rendering/lights_and_shadows/directional_shadow/size", mp.directional_shadow_size);
 			ps->set_setting("rendering/lights_and_shadows/directional_shadow/size.mobile", mp.directional_shadow_size);
+			ps->set_setting("rendering/lights_and_shadows/positional_shadow/atlas_size", mp.positional_shadow_size);
+			ps->set_setting("rendering/lights_and_shadows/positional_shadow/atlas_size.mobile", mp.positional_shadow_size);
 			ps->set_setting("rendering/lights_and_shadows/directional_shadow/soft_shadow_filter_quality", mp.shadow_filter);
 			ps->set_setting("rendering/lights_and_shadows/directional_shadow/soft_shadow_filter_quality.mobile", mp.shadow_filter);
 			ps->set_setting("rendering/lights_and_shadows/positional_shadow/soft_shadow_filter_quality", mp.shadow_filter);
 			ps->set_setting("rendering/lights_and_shadows/positional_shadow/soft_shadow_filter_quality.mobile", mp.shadow_filter);
 			ps->set_setting("rendering/anti_aliasing/quality/use_debanding", mp.debanding);
+			ps->set_setting("rendering/textures/default_filters/anisotropic_filtering_level", mp.anisotropic);
+			ps->set_setting("rendering/mesh_lod/lod_change/threshold_pixels", mp.lod_threshold_pixels);
 		}
 	}
 }

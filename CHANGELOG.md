@@ -1777,3 +1777,4 @@ Table of contents:
 
 ## Mostafa Edition
 - Phase 1: docs and Android editor APK workflow added.
+- Phase 2/3: bottom toolbar on touchscreens; mobile_preset now has 6 tiers (Very Low to Ultra) incl. anisotropic filtering and LOD. Not yet compiled.
